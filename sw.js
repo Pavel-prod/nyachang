@@ -1,5 +1,5 @@
 // Хранит страничку с картой в телефоне, чтобы она открывалась без интернета. При правке поднимать номер
-const C='nyachang-4',F=['./','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
+const C='nyachang-5',F=['./','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // если в телефоне была прошлая версия, открытая страничка сама обновляется
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=(await caches.keys()).filter(x=>x.startsWith('nyachang-')&&x!==C);await Promise.all(old.map(x=>caches.delete(x)));await self.clients.claim();
